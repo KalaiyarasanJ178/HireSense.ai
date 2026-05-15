@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HireSense.ai — AI Resume Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="grain-overlay"></div>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-text">HireSense.ai</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link active">Analyze</a>
+    <a href="/dashboard" class="nav-link">Dashboard</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Powered by NLP + TF-IDF Analysis</div>
+  <h1 class="hero-title">AI Resume<br><span class="gradient-text">Analyzer</span></h1>
+  <p class="hero-subtitle">Upload resumes, define your criteria, and get instant AI-powered classification and scoring.</p>
+</section>
+
+<!-- MAIN ANALYZER -->
+<main class="analyzer-container">
+
+  <!-- LEFT: CONFIG PANEL -->
+  <div class="panel config-panel">
+    <div class="panel-header">
+      <span class="panel-icon">⚙</span>
+      <h2>Analysis Config</h2>
+    </div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="singleMode" onclick="setMode('single')">Single Resume</button>
+      <button class="mode-btn" id="batchMode" onclick="setMode('batch')">Batch Upload</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Job Description / Role Context</label>
+      <textarea id="jobDescription" class="form-textarea" rows="5" placeholder="Paste the job description here. The AI will match resumes against this...
+
+Example: Looking for a Senior ML Engineer with 3+ years experience in Python, TensorFlow, and NLP. Must have experience with large-scale data pipelines."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Classification Prompt</label>
+      <textarea id="promptCriteria" class="form-textarea" rows="3" placeholder="Set your classification criteria...
+
+Example: Classify for a junior frontend developer role. Prioritize React and JavaScript skills. Entry-level candidates welcome."></textarea>
+    </div>
+
+    <div class="form-group" id="singleNameGroup">
+      <label class="form-label">Candidate Name (optional override)</label>
+      <input type="text" id="candidateName" class="form-input" placeholder="Auto-detected from resume">
+    </div>
+
+    <div class="prompt-chips">
+      <span class="chip-label">Quick prompts:</span>
+      <button class="chip" onclick="setPrompt('ml')">ML Engineer</button>
+      <button class="chip" onclick="setPrompt('frontend')">Frontend Dev</button>
+      <button class="chip" onclick="setPrompt('data')">Data Analyst</button>
+      <button class="chip" onclick="setPrompt('devops')">DevOps</button>
+      <button class="chip" onclick="setPrompt('fresher')">Fresher</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: UPLOAD + RESULT -->
+  <div class="panel upload-panel">
+    <div class="panel-header">
+      <span class="panel-icon">↑</span>
+      <h2 id="uploadTitle">Upload Resume</h2>
+    </div>
+
+    <!-- Single Upload -->
+    <div id="singleUpload">
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('resumeFile').click()">
+        <div class="drop-icon">📄</div>
+        <p class="drop-text">Drop resume here or <span class="drop-link">browse</span></p>
+        <p class="drop-sub">PDF, DOCX, TXT • Max 16MB</p>
+        <input type="file" id="resumeFile" accept=".pdf,.docx,.doc,.txt" style="display:none" onchange="handleFileSelect(this)">
+      </div>
+      <div id="fileInfo" class="file-info hidden"></div>
+      <button class="analyze-btn" id="analyzeBtn" onclick="analyzeSingle()" disabled>
+        <span class="btn-icon">⚡</span> Analyze Resume
+      </button>
+    </div>
+
+    <!-- Batch Upload -->
+    <div id="batchUpload" style="display:none">
+      <div class="drop-zone" id="batchDropZone" onclick="document.getElementById('batchFiles').click()">
+        <div class="drop-icon">📁</div>
+        <p class="drop-text">Drop multiple resumes or <span class="drop-link">browse</span></p>
+        <p class="drop-sub">PDF, DOCX, TXT • Up to 20 files</p>
+        <input type="file" id="batchFiles" accept=".pdf,.docx,.doc,.txt" multiple style="display:none" onchange="handleBatchSelect(this)">
+      </div>
+      <div id="batchFileList" class="batch-file-list hidden"></div>
+      <button class="analyze-btn" id="batchAnalyzeBtn" onclick="analyzeBatch()" disabled>
+        <span class="btn-icon">⚡</span> Analyze All Resumes
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingState" class="loading-state hidden">
+      <div class="loader-ring"></div>
+      <p class="loading-text">Analyzing resume...</p>
+      <p class="loading-sub">Extracting skills, scoring, classifying...</p>
+    </div>
+  </div>
+</main>
+
+<!-- RESULTS SECTION -->
+<section id="resultsSection" class="results-section hidden">
+  <div id="singleResult"></div>
+  <div id="batchResult"></div>
+</section>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

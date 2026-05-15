@@ -1,0 +1,16 @@
+id,name,email,skills,experience_years,education,job_title,score,category
+1,Arun Kumar,arun@email.com,"Python, Machine Learning, TensorFlow, SQL, Pandas",3,B.Tech CSE,ML Engineer,87,Top Candidate
+2,Priya Sharma,priya@email.com,"JavaScript, React, Node.js, CSS, MongoDB",2,B.E Computer Science,Frontend Developer,78,Good Fit
+3,Vikram Nair,vikram@email.com,"Java, Spring Boot, Microservices, Docker, Kubernetes",5,M.Tech Software Engineering,Backend Engineer,91,Top Candidate
+4,Deepa Menon,deepa@email.com,"Data Analysis, Excel, Power BI, SQL, Statistics",1,BCA,Data Analyst,62,Average Fit
+5,Suresh Raj,suresh@email.com,"C++, Embedded Systems, RTOS, ARM",4,B.Tech ECE,Embedded Engineer,74,Good Fit
+6,Kavya Reddy,kavya@email.com,"NLP, BERT, Transformers, Python, Hugging Face",2,M.Sc Data Science,NLP Engineer,89,Top Candidate
+7,Rohit Patel,rohit@email.com,"HTML, CSS, Bootstrap, jQuery",0,Diploma IT,Web Designer,45,Below Average
+8,Ananya Singh,ananya@email.com,"AWS, GCP, Terraform, CI/CD, Jenkins",3,B.Tech CSE,DevOps Engineer,83,Good Fit
+9,Manoj Kumar,manoj@email.com,"React Native, Flutter, iOS, Android",2,B.E ECE,Mobile Developer,76,Good Fit
+10,Lakshmi Devi,lakshmi@email.com,"SQL, PostgreSQL, MongoDB, Redis, ETL",4,M.Tech Database,Database Engineer,82,Good Fit
+11,Arjun Verma,arjun@email.com,"Python, Django, REST API, PostgreSQL",1,B.Tech CSE,Backend Developer,71,Good Fit
+12,Sneha Pillai,sneha@email.com,"Computer Vision, OpenCV, YOLO, PyTorch",3,M.Tech AI,CV Engineer,92,Top Candidate
+13,Karan Mehta,karan@email.com,"Figma, Adobe XD, UI/UX, Prototyping",2,B.Des,UI/UX Designer,68,Average Fit
+14,Ravi Shankar,ravi@email.com,"Linux, Shell Scripting, Networking, Security",5,B.Tech CSE,System Admin,65,Average Fit
+15,Meena Krishnan,meena@email.com,"Spark, Hadoop, Hive, Scala, Kafka",4,M.Tech Big Data,Data Engineer,88,Top Candidate

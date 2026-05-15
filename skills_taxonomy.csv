@@ -1,0 +1,41 @@
+skill,category,weight,domain
+Python,Programming,10,General
+JavaScript,Programming,9,Web
+Java,Programming,9,General
+C++,Programming,7,Systems
+TypeScript,Programming,8,Web
+React,Framework,9,Frontend
+Angular,Framework,7,Frontend
+Vue.js,Framework,7,Frontend
+Node.js,Framework,8,Backend
+Django,Framework,8,Backend
+Flask,Framework,7,Backend
+Spring Boot,Framework,8,Backend
+TensorFlow,ML/AI,10,AI/ML
+PyTorch,ML/AI,10,AI/ML
+Scikit-learn,ML/AI,8,AI/ML
+Machine Learning,Skill,10,AI/ML
+Deep Learning,Skill,10,AI/ML
+NLP,Skill,9,AI/ML
+Computer Vision,Skill,9,AI/ML
+SQL,Database,8,Data
+PostgreSQL,Database,8,Data
+MongoDB,Database,7,Data
+Redis,Database,7,Data
+AWS,Cloud,9,DevOps
+GCP,Cloud,9,DevOps
+Azure,Cloud,9,DevOps
+Docker,DevOps,8,DevOps
+Kubernetes,DevOps,9,DevOps
+Git,Tool,7,General
+Linux,OS,6,Systems
+React Native,Mobile,8,Mobile
+Flutter,Mobile,8,Mobile
+Figma,Design,7,Design
+Pandas,Library,8,Data
+NumPy,Library,7,Data
+Spark,Big Data,9,Data
+Hadoop,Big Data,8,Data
+Kafka,Big Data,8,Data
+BERT,ML/AI,9,AI/ML
+Transformers,ML/AI,9,AI/ML

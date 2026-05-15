@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HireSense.ai — Analytics Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="grain-overlay"></div>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">◈</span>
+    <span class="brand-text">HireSense.ai</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Analyze</a>
+    <a href="/dashboard" class="nav-link active">Dashboard</a>
+    <a href="/api/export/csv" class="nav-link export-btn" download>⬇ Export CSV</a>
+  </div>
+</nav>
+
+<section class="hero" style="padding-bottom: 2rem;">
+  <div class="hero-badge">Live Analytics</div>
+  <h1 class="hero-title" style="font-size: 3rem;">Analytics <span class="gradient-text">Dashboard</span></h1>
+  <p class="hero-subtitle">Real-time insights from all analyzed resumes.</p>
+</section>
+
+<div class="dashboard-grid">
+
+  <!-- STAT CARDS -->
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-value" id="totalAnalyzed">—</div>
+      <div class="stat-label">Total Analyzed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-value" id="avgScore">—</div>
+      <div class="stat-label">Avg. Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-value" id="topCandidates">—</div>
+      <div class="stat-label">Top Candidates</div>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 1 -->
+  <div class="charts-row">
+    <div class="chart-card wide">
+      <h3 class="chart-title">Score Distribution</h3>
+      <canvas id="scoreChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3 class="chart-title">Classification Breakdown</h3>
+      <canvas id="classChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW 2 -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3 class="chart-title">Top Skills in Pool</h3>
+      <canvas id="skillsChart" height="240"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3 class="chart-title">Experience Distribution</h3>
+      <canvas id="expChart" height="240"></canvas>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="leaderboard-card">
+    <h3 class="chart-title">🏅 Top Candidates Leaderboard</h3>
+    <div id="leaderboard" class="leaderboard-list">
+      <div class="loading-placeholder">Loading leaderboard...</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
